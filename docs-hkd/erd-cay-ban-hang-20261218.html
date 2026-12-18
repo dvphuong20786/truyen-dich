@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#0b0f17;color:#eef2f7;margin:0;padding:22px}
+.wrap{max-width:1180px;margin:0 auto}h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:#9fb0c3;font-size:13.5px;margin-bottom:20px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#111826;border:1px solid #263247;border-radius:18px;padding:20px 22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card.a{border-top:5px solid #22c55e}.card.b{border-top:5px solid #3b82f6}.card.p{border-top:5px solid #a855f7;margin-top:18px}
+.card h2{font-size:21px;margin:0 0 12px}.badge{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;margin-bottom:14px}
+.ba{background:#14532d;color:#86efac}.bb{background:#1e3a5f;color:#93c5fd}.bp{background:#3b1d5e;color:#d8b4fe}
+.step{font-weight:800;font-size:15.5px;margin:18px 0 8px}.step:first-of-type{margin-top:4px}
+ul{margin:0;padding-left:20px}li{margin:7px 0;line-height:1.65;color:#dbe6f3;font-size:14.5px}
+code{background:#1c2942;color:#c7d7f5;font-weight:650;padding:2px 7px;border-radius:6px;font-size:13px;white-space:nowrap}
+b{color:#fff}.ok{color:#4ade80;font-weight:800}.bad{color:#f87171;font-weight:800}.warn{color:#fbbf24;font-weight:800}
+.concl{border-radius:12px;padding:13px 15px;margin-top:18px;font-weight:750;line-height:1.6;font-size:14.5px}
+.ca{background:#0d2b1a;color:#86efac;border:1px solid #166534}.cb{background:#2a2110;color:#fcd34d;border:1px solid #92400e}
+.tree{margin-top:6px}.node{position:relative;margin:0 0 10px 0}
+.children{margin-left:30px;padding-left:26px;border-left:2px solid #2b3a55;position:relative}
+.children>.node::before{content:"";position:absolute;left:-26px;top:24px;width:26px;height:2px;background:#2b3a55}
+.children>.node::after{content:"";position:absolute;left:-31px;top:20px;width:8px;height:8px;border-radius:50%;background:#64748b}
+.row{background:#162033;border:1px solid #2a3a56;border-radius:14px;padding:12px 15px;line-height:1.65}
+.row:hover{border-color:#3d5578}
+.rel{display:inline-block;background:#eef2f7;color:#0f172a;border-radius:7px;padding:1px 8px;font-size:12px;font-weight:900;margin-right:8px;vertical-align:1px}
+.rel.root{background:#facc15}.name{font-size:16px;font-weight:850;color:#fff}.cols{color:#8ea3bd;font-size:12.5px;font-weight:700}
+.desc{color:#b8c7da;font-size:13.5px;margin-top:3px}.key{color:#fcd34d;font-weight:750}
+.doc{border-left:5px solid #a855f7}.sal{border-left:5px solid #22c55e}.inv{border-left:5px solid #f97316}.pay{border-left:5px solid #3b82f6}.mst{border-left:5px solid #64748b}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.lg{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;background:#162033;border:1px solid #2a3a56}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.note{color:#9fb0c3;font-size:13px;line-height:1.7;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>🌳 ERD bán hàng — cây bảng + dòng dữ liệu</h1>
+<div class="sub">⏱ 18/12/2026 · DB live sau migration 0478 · Kiêm <b>WITH_ISSUE</b> = tạo thêm phiếu xuất đi kèm hóa đơn · Không kiêm <b>WITHOUT_ISSUE</b> = không tạo phiếu xuất</div>
+
+<div class="grid">
+<div class="card a"><h2>A. KIÊM phiếu xuất</h2><span class="badge ba">WITH_ISSUE · phiếu xuất đi kèm hóa đơn</span>
+<div class="step">Bước 1 — Tạo hóa đơn bán</div><ul>
+<li><code>doc_documents</code> 1 dòng: mã HD001, ngày, trạng thái, tổng tiền</li>
+<li><code>sal_sales_invoices</code> 1 dòng: khách, <code>inventory_mode=WITH_ISSUE</code>, <code>inventory_status=NOT_PROCESSED</code>, paid=0, open=tổng, <code>payment_status=UNPAID</code></li>
+<li><code>sal_sales_invoice_lines</code>: 10 thùng, kho chính, <code>warehouse_id</code>, <code>base_quantity=10</code></li></ul>
+<div class="step">Bước 2 — Hệ thống tự sinh phiếu xuất đi kèm</div><ul>
+<li><code>doc_documents</code> 1 dòng riêng: mã PX001</li>
+<li><code>inv_warehouse_issues</code> 1 dòng: <b>sales_invoice_document_id = HD001</b></li>
+<li><code>inv_warehouse_issue_lines</code>: 10 thùng, <b>sales_invoice_line_id = dòng bán</b></li></ul>
+<div class="step">Bước 3 — Ghi sổ phiếu xuất</div><ul>
+<li><code>doc_posting_operations</code> + <code>inv_inventory_movements</code> −10</li></ul>
+<div class="concl ca">📦 Tồn 100 → 90 · inventory_status = COMPLETED</div></div>
+
+<div class="card b"><h2>B. KHÔNG kiêm</h2><span class="badge bb">WITHOUT_ISSUE · chỉ hóa đơn, không phiếu xuất</span>
+<div class="step">Bước 1 — Tạo hóa đơn bán</div><ul>
+<li><code>doc_documents</code> + <code>sal_sales_invoices</code> + dòng bán như A</li>
+<li class="bad">Không tạo phiếu xuất nào</li>
+<li>Tồn vẫn 100, <code>inventory_status=NOT_PROCESSED</code></li></ul>
+<div class="step">Bước 2 — Sau này kho giao hàng (nếu có)</div><ul>
+<li>Tạo phiếu xuất riêng PX002, nối thẳng <code>sales_invoice_document_id</code> về HD001</li>
+<li>Xuất từng phần được: hóa đơn <b>1-N</b> phiếu xuất, tổng xuất ≤ 10</li></ul>
+<div class="step">Bước 3 — Ghi sổ phiếu xuất</div><ul>
+<li>Sinh <code>inv_inventory_movements</code> − số xuất</li></ul>
+<div class="concl cb">📦 Tồn giảm lúc xuất kho, không giảm lúc tạo hóa đơn</div></div>
+</div>
+
+<div class="card p"><h2>🌳 Cây bảng — tên tiếng Việt + quan hệ + khóa nối</h2>
+<div class="legend">
+<span class="lg"><span class="dot" style="background:#a855f7"></span>doc · chứng từ lõi</span>
+<span class="lg"><span class="dot" style="background:#22c55e"></span>sal · bán hàng</span>
+<span class="lg"><span class="dot" style="background:#f97316"></span>inv · kho</span>
+<span class="lg"><span class="dot" style="background:#3b82f6"></span>pay · thanh toán</span>
+<span class="lg"><span class="dot" style="background:#64748b"></span>mst · danh mục</span></div>
+
+<div class="tree">
+<div class="node"><div class="row doc"><span class="rel root">GỐC</span><code>doc_documents</code> <span class="name">Chứng từ lõi</span> <span class="cols">23 cột</span><div class="desc">Mã, loại, ngày, kỳ, cửa hàng, tiền tệ/tỷ giá, tổng tiền, trạng thái — mọi nghiệp vụ dùng chung</div></div>
+<div class="children">
+
+<div class="node"><div class="row doc"><span class="rel">1-N</span><code>doc_document_lines</code> <span class="name">Dòng chứng từ lõi</span> <span class="cols">9 cột</span><div class="desc"><span class="key">document_id</span> nối chứng từ cha</div></div>
+<div class="children">
+<div class="node"><div class="row doc"><span class="rel">1-N</span><code>doc_document_line_taxes</code> <span class="name">Thuế từng dòng</span> <span class="cols">18 cột</span><div class="desc"><span class="key">document_line_id</span> · thuế có phiên bản luật</div></div></div>
+<div class="node"><div class="row doc"><span class="rel">1-N</span><code>doc_document_costs</code> <span class="name">Chi phí chứng từ</span> <span class="cols">14 cột</span><div class="desc"><span class="key">document_line_id</span> · <span class="key">related_document_id</span></div></div></div>
+</div></div>
+
+<div class="node"><div class="row sal"><span class="rel">1-1</span><code>sal_sales_invoices</code> <span class="name">Hóa đơn bán hàng</span> <span class="cols">38 cột</span><div class="desc"><span class="key">document_id = khóa chính</span> · khách snapshot · inventory_mode/status · paid/open/payment_status · due_date</div></div>
+<div class="children">
+<div class="node"><div class="row sal"><span class="rel">1-N</span><code>sal_sales_invoice_lines</code> <span class="name">Dòng hóa đơn bán</span> <span class="cols">28 cột</span><div class="desc"><span class="key">document_line_id = khóa chính</span> · hàng/kho/ĐVT snapshot · quantity/base_quantity · giá/chiết khấu/thuế · inventory_required</div></div>
+<div class="children">
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_warehouse_issue_lines</code> <span class="name">Dòng phiếu xuất</span> <span class="cols">19 cột</span><div class="desc"><span class="key">sales_invoice_line_id</span> nối thẳng về dòng bán — chặn xuất vượt từng dòng</div></div></div>
+</div></div>
+</div></div>
+
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_warehouse_issues</code> <span class="name">Phiếu xuất kho</span> <span class="cols">9 cột</span><div class="desc"><span class="key">document_id = khóa chính</span> · warehouse_id · <span class="key">sales_invoice_document_id/code</span> nối hóa đơn (trống = phiếu độc lập)</div></div>
+<div class="children">
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_warehouse_issue_lines</code> <span class="name">Dòng phiếu xuất</span> <span class="cols">19 cột</span><div class="desc">Hàng, vị trí, lô, quantity/base_quantity</div></div></div>
+</div></div>
+
+<div class="node"><div class="row sal"><span class="rel">1-1</span><code>sal_sales_returns</code> <span class="name">Hàng bán bị trả lại</span> <span class="cols">24 cột</span><div class="desc"><span class="key">original_document_id</span> nối hóa đơn gốc · inventory_mode</div></div>
+<div class="children">
+<div class="node"><div class="row sal"><span class="rel">1-N</span><code>sal_sales_return_lines</code> <span class="name">Dòng trả hàng</span> <span class="cols">28 cột</span><div class="desc"><span class="key">original_line_id</span> nối dòng bán gốc · return_disposition</div></div></div>
+</div></div>
+
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_warehouse_receipts</code> <span class="name">Phiếu nhập kho</span> <span class="cols">9 cột</span><div class="desc"><span class="key">sales_return_document_id/code</span> — phiếu nhập kiêm trả hàng</div></div>
+<div class="children">
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_warehouse_receipt_lines</code> <span class="name">Dòng phiếu nhập</span> <span class="cols">21 cột</span><div class="desc"><span class="key">sales_return_line_id</span> · input_unit_cost giá vốn nhập lại</div></div></div>
+</div></div>
+
+<div class="node"><div class="row pay"><span class="rel">1-1</span><code>pay_payments</code> <span class="name">Phiếu thu / chi</span> <span class="cols">25 cột</span><div class="desc">direction, channel, quỹ tiền mặt/ngân hàng, khách, amount</div></div>
+<div class="children">
+<div class="node"><div class="row pay"><span class="rel">1-N</span><code>pay_payment_allocations</code> <span class="name">Phân bổ thanh toán</span> <span class="cols">13 cột</span><div class="desc"><span class="key">payment_document_id</span> → <span class="key">allocation_document_id</span> (hóa đơn) · allocated_amount → cập nhật paid/open</div></div></div>
+</div></div>
+
+<div class="node"><div class="row doc"><span class="rel">1-N</span><code>doc_posting_operations</code> <span class="name">Lần ghi sổ</span> <span class="cols">19 cột</span><div class="desc">Ghi sổ sinh biến động thật bên dưới</div></div>
+<div class="children">
+<div class="node"><div class="row inv"><span class="rel">1-N</span><code>inv_inventory_movements</code> <span class="name">Biến động kho</span> <span class="cols">26 cột</span><div class="desc">Tồn thật thay đổi ở đây, không sửa tay</div></div></div>
+<div class="node"><div class="row pay"><span class="rel">1-N</span><code>pay_cash_movements</code> <span class="name">Biến động tiền mặt</span> <span class="cols">12 cột</span> · <code>pay_bank_movements</code> <span class="name">Biến động ngân hàng</span> <span class="cols">11 cột</span></div></div>
+</div></div>
+
+<div class="node"><div class="row doc"><span class="rel">1-N</span><code>doc_document_history</code> <span class="name">Lịch sử chứng từ</span> <span class="cols">15 cột</span> · <code>doc_document_attachments</code> <span class="name">Đính kèm</span> <span class="cols">14 cột</span> · <code>doc_document_links</code> <span class="name">Nối chứng từ phụ</span> <span class="cols">9 cột</span><div class="desc">Links chỉ cho tham chiếu linh hoạt, quan hệ chính nối thẳng ID</div></div></div>
+
+<div class="node"><div class="row mst"><span class="rel">Danh mục</span><code>mst_customers</code> <span class="name">Khách hàng</span> · <code>mst_items</code> <span class="name">Hàng hóa</span> · <code>mst_warehouses</code> <span class="name">Kho</span> · <code>mst_units</code> <span class="name">Đơn vị tính</span> · <code>mst_storage_locations</code> <span class="name">Vị trí kho</span> · <code>inv_inventory_lots</code> <span class="name">Lô hàng</span> <span class="cols">7 cột</span></div></div>
+
+</div></div></div>
+<div class="note"><b>Thu tiền:</b> <code>pay_payments</code> → <code>pay_payment_allocations</code> → cập nhật <code>paid_amount/open_amount/payment_status</code> cùng transaction. <b>Báo cáo nợ khách:</b> lọc <code>open_amount &gt; 0</code>, tuổi nợ theo <code>due_date</code>, không cần bảng riêng.</div>
+</div>
+</div></body></html>

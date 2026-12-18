@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghi tăng/Điều chỉnh nguyên giá/Sửa chữa</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--text:#172033;--muted:#667085;--purple:#7c3aed;--p2:#f5f3ff;--blue:#2563eb;--b2:#eff6ff;--green:#059669;--g2:#ecfdf5;--orange:#d97706;--o2:#fff7ed;--red:#dc2626;--r2:#fef2f2;--shadow:0 8px 28px rgba(15,23,42,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);font-size:13px}.page{max-width:1580px;margin:auto;padding:18px}.header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}.header h1{font-size:23px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);line-height:1.55;max-width:980px}.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;font-weight:700;color:#334155;cursor:pointer}button:hover{border-color:#a78bfa;background:#faf8ff}button.primary{background:var(--purple);border-color:var(--purple);color:#fff}button.success{background:var(--green);border-color:var(--green);color:#fff}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}.nav{position:sticky;top:8px;z-index:20;background:rgba(245,247,251,.95);backdrop-filter:blur(8px);display:flex;gap:7px;overflow:auto;border:1px solid var(--line);padding:8px;border-radius:12px;margin-bottom:14px}.nav a{white-space:nowrap;text-decoration:none;color:#475569;font-size:12px;padding:7px 10px;border-radius:8px}.nav a:hover{background:#fff;color:var(--purple)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.title{display:flex;align-items:center;gap:9px}.title i{width:5px;height:23px;border-radius:99px;background:var(--purple)}.title h2{font-size:15px;margin:0}.badge{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}.bp{background:var(--p2);color:var(--purple)}.bg{background:var(--g2);color:var(--green)}.bb{background:var(--b2);color:var(--blue)}.bo{background:var(--o2);color:var(--orange)}.br{background:var(--r2);color:var(--red)}.bgray{background:#f1f5f9;color:#64748b}.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}label{display:block;font-size:12px;font-weight:750;color:#475569;margin-bottom:6px}.req:after{content:" *";color:var(--red)}input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:8px;padding:9px 10px;background:#fff;font:inherit;color:var(--text)}input:focus,select:focus,textarea:focus{outline:2px solid #ddd6fe;border-color:#8b5cf6}input[readonly],select:disabled{background:#f8fafc;color:#475569}textarea{min-height:74px;resize:vertical}.info{padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55}.info.green{background:var(--g2);border:1px solid #bbf7d0;color:#047857}.info.blue{background:var(--b2);border:1px solid #bfdbfe;color:#1d4ed8}.info.orange{background:var(--o2);border:1px solid #fed7aa;color:#92400e}.info.red{background:var(--r2);border:1px solid #fecaca;color:#991b1b}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:#f8fafc;color:#64748b;white-space:nowrap}td input,td select{padding:7px 8px;min-width:95px}.num{text-align:right;font-variant-numeric:tabular-nums}.event-types{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:8px}.event-btn{padding:11px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:750;font-size:12px}.event-btn:hover{border-color:#a78bfa}.event-btn.active{background:var(--p2);border-color:#8b5cf6;color:var(--purple);box-shadow:inset 0 0 0 1px #8b5cf6}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{border:1px solid var(--line);border-radius:10px;background:#fafafa;padding:11px}.kpi small{display:block;color:var(--muted);margin-bottom:5px}.kpi b{font-size:17px}.check{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.check input{width:auto;margin-top:2px}.check label{margin:0;font-weight:600}.upload{border:1.5px dashed #cbd5e1;border-radius:11px;padding:22px;text-align:center;color:#64748b;background:#fafafa}.footer{position:sticky;bottom:8px;z-index:25;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.13);padding:10px 12px;display:flex;justify-content:space-between;gap:10px}.mini{font-size:11px;color:var(--muted)}.hidden{display:none!important}.toast{position:fixed;right:22px;bottom:76px;background:#111827;color:#fff;padding:11px 15px;border-radius:9px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:100}.toast.show{opacity:1;transform:translateY(0)}.subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 9px}.subhead h3{font-size:13px;margin:0}.lookup{display:grid;grid-template-columns:minmax(280px,2fr) repeat(3,minmax(150px,1fr));gap:12px}.reconcile{display:flex;justify-content:flex-end;gap:22px;align-items:center;margin-top:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:9px}.reconcile b{font-variant-numeric:tabular-nums}.value-preview{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px}.value-preview strong{font-size:16px}.muted{color:var(--muted)}
+.segmented{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d1d5db;border-radius:8px;overflow:hidden;background:#fff}.segmented button{border:0;border-radius:0;padding:9px 12px;background:#fff;color:#111827}.segmented button+button{border-left:1px solid #e5e7eb}.segmented button.active{background:#8b0eea;color:#fff}.segmented button:hover:not(.active){background:#faf5ff;color:#7c3aed}
+.compact-block{margin-top:18px;padding-top:2px}
+.operation-type-field{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}.operation-type-heading{display:flex;align-items:center;white-space:nowrap}.operation-type-heading label{margin:0}.operation-type-field .event-types{display:flex!important;grid-template-columns:none!important}.operation-type-field .event-btn{padding:8px 12px;white-space:nowrap}.asset-type-header{display:flex;align-items:center;gap:8px}.asset-type-header>span{font-size:12px;font-weight:750;color:#475569;white-space:nowrap}.asset-type-header .segmented{min-width:210px}
+@media(max-width:760px){.head{align-items:flex-start;flex-direction:column}.operation-type-field{width:100%;align-items:flex-start;flex-direction:column}.operation-type-field .event-types{width:100%;display:grid!important;grid-template-columns:1fr!important}.asset-type-header{width:100%;flex-wrap:wrap}.asset-type-header .segmented{width:100%}}
+@media(max-width:1250px){.event-types{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.flow{overflow:auto;justify-content:start}}@media(max-width:760px){.page{padding:10px}.header{flex-direction:column}.event-types,.g2,.g3,.g4,.g5,.kpis{grid-template-columns:1fr}.footer{position:static;flex-direction:column}.footer .actions{width:100%}.footer button{flex:1}}
+.head.head-left{justify-content:flex-start}.head.head-left .operation-type-field{flex:0 1 auto;justify-content:flex-start}#assets>.head.head-left>.toolbar{flex:1}#assetSectionAction{margin-left:auto}.g3,.g4,.g5{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1250px){.g3,.g4,.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){#assets>.head.head-left>.toolbar{width:100%}#assetSectionAction{margin-left:0}.g3,.g4,.g5{grid-template-columns:1fr}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.nav,.actions,.footer,.event-types button,.head button{display:none!important}.card{box-shadow:none;break-inside:avoid}.sub{max-width:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div><h1 id="pageTitle">Phiếu nghiệp vụ tài sản — Ghi tăng</h1>
+	</div>
+    <div class="actions"><span class="badge bo" id="statusBadge">CHƯA GHI SỔ</span><button type="button" onclick="window.print()">In phiếu</button><button type="button" onclick="showToast('Đã lưu phiếu mô phỏng')">Lưu</button></div>
+  </header>
+
+  <section id="event" class="card">
+    <div class="head head-left"><div class="title"><i></i><h2>A. Thông tin phiếu</h2></div><div class="operation-type-field"><div class="operation-type-heading"></div><div class="event-types" id="eventTypes"><button class="event-btn active" data-type="INCREASE">Ghi tăng số lượng</button><button class="event-btn" data-type="ADJUSTMENT">Điều chỉnh nguyên giá</button><button class="event-btn" data-type="REPAIR_MAINTENANCE">Sửa chữa / bảo dưỡng</button></div><div id="eventHelp" class="hidden"></div></div></div>
+    <div class="grid g3">
+      <div><label class="req">Số phiếu nghiệp vụ</label><input id="documentCode" value="GT-2026-0020"></div>
+      <div><label class="req">Ngày chứng từ / điều chỉnh</label><input type="date" value="2026-08-19"></div>
+      <div><label>Nguồn</label><select id="sourceType"><option value="PURCHASE_INVOICE">Hóa đơn mua</option><option value="WAREHOUSE_RECEIPT">Phiếu nhập kho</option><option value="OTHER">Khác</option></select></div>
+      <div><label>Chứng từ nguồn</label><input id="sourceDocumentCode" value="HDM-2026-0042" placeholder="Nhập số hóa đơn/phiếu nhập kho..."></div>
+      <div><label class="req">Người phụ trách</label><select id="responsibleEmployee"><option value="NV001" selected>Nguyễn Văn A</option><option value="NV002">Trần Minh B</option><option value="NV003">Lê An</option></select></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div><label class="req">Diễn giải chung</label><textarea id="description">Ghi tăng tài sản từ hóa đơn mua và phiếu nhập kho.</textarea></div>
+      <div><label>Ghi chú chung</label><textarea id="generalNote" placeholder="Nhập ghi chú chung cho phiếu..."></textarea></div>
+    </div>
+
+  <div id="assets" class="compact-block">
+    <div class="head head-left"><div class="title"><i></i><h2 id="assetSectionTitle">B. Tài sản sẽ hình thành</h2></div><div class="toolbar"><div id="increaseAssetTypeHeader" class="asset-type-header"><div id="increaseAssetType" class="segmented"><button type="button" class="active" data-value="FA">TSCĐ</button><button type="button" data-value="TOOL">CCDC</button></div></div><button id="assetSectionAction" type="button">Tạo lại danh sách</button></div></div>
+    <div id="assetRule" class="info blue" style="margin-bottom:10px"></div>
+
+    <div id="increaseAssetPanel">
+      <div class="grid g4">
+        <div><label class="req">Tính chất tài sản</label><select id="increaseAssetNature"><option value="TANGIBLE" selected>Tài sản hữu hình</option><option value="INTANGIBLE">Tài sản vô hình</option></select></div>
+        <div><label class="req">Lý do tăng</label><select id="increaseReason"><option value="NEW_PURCHASE" selected>Mua mới</option><option value="TRANSFER_IN">Nhận điều chuyển</option><option value="UPGRADE">Nâng cấp</option><option value="OTHER_INCREASE">Ghi tăng khác</option></select></div>
+        <div><label class="req">Nhóm tài sản</label><select><option>Máy móc thiết bị</option><option>Bàn ghế / nội thất</option></select></div>
+        <div><label class="req">Mã tài sản</label><input id="increaseBaseCode" value="TSCD-0025"></div>
+        <div><label class="req">Tên tài sản</label><input id="increaseAssetName" value="Máy pha cà phê Victoria"></div>
+        <div><label class="req">Đơn vị tính</label><select><option>Cái</option><option>Bộ</option></select></div>
+        <div><label class="req">Số lượng ghi tăng</label><input id="increaseQty" type="number" min="1" value="5"></div>
+		<div><label class="req">Tài sản mẹ</label>
+			<select id="increaseParentAsset">
+				<option value="TSCD-ME-001" data-current-cost="500000000">TSCD-ME-001 — Máy pha cà phê Victoria</option>
+				<option value="CCDC-ME-001" data-current-cost="50000000">CCDC-ME-001 — Bộ bàn ghế nhân viên</option></select>
+		  </div>
+      </div>
+      
+      <div class="subhead"><div class="title"><i></i><h3>Nguyên giá & Khấu hao / Phân bổ</h3></div>
+	  <span class="badge bgray">Tổng hợp hồ sơ</span></div>
+      <div class="grid g4">
+        <div><label class="req">Ngày ghi nhận / ngày mua</label><input id="operationPurchaseDate" type="date" value="2026-08-19"></div>
+        <div><label class="req">Ngày bắt đầu tính KH/PB</label><input id="operationDepreciationStartDate" type="date" value="2026-09-01"></div>
+        <div><label class="req">Nguyên giá ban đầu (₫)</label><input id="operationOriginalCost" value="500000000"></div>
+        <div><label class="req">Thời hạn KH (tháng)</label><input id="operationDepreciationMonths" type="number" min="0" value="60"></div>
+        <div><label>KH/tháng (₫)</label><input id="operationMonthlyDepreciation" value="8.333.333 đ" readonly></div>
+        <div><label>Nguyên giá hiện tại (₫)</label><input id="operationCurrentCost" value="500.000.000 đ" readonly></div>
+        <div><label>GT đã khấu hao (₫)</label><input id="operationDepreciatedCost" value="0 đ" readonly></div>
+        <div><label>GT còn lại (₫)</label><input id="operationRemainingCost" value="500.000.000 đ" readonly></div>
+        <div><label class="req">Phương pháp KH</label><select id="operationDepreciationMethod"><option>Đường thẳng / phân bổ đều</option></select></div>
+        <div><label>Ghi chú nguyên giá</label><input id="operationCostNote" value="Theo chứng từ hình thành"></div>
+      </div>
+      <div class="info green" style="margin-top:12px">Ngày sử dụng, ngày khấu hao/phân bổ và thời hạn thực tế nằm trên từng dòng tài sản. Khối này là thông tin <b>tổng hợp</b> được chuyển sang hồ sơ tài sản khi phiếu được ghi sổ.</div>
+      <div class="subhead"><div class="title"><i></i><h3>Danh sách hồ sơ sẽ được tạo khi ghi sổ</h3></div>
+	  <span class="badge bg" id="increaseCreateCount">Sẽ ghi tăng 5 tài sản</span></div>
+      <div class="compact-block table-wrap"><table><thead><tr><th>Mã tài sản</th><th>Serial</th><th class="num">SL</th><th>Trạng thái sử dụng</th><th>Chi nhánh</th><th>Bộ phận</th><th>Người quản lý</th><th>Ngày sử dụng</th><th>Ngày bắt đầu khấu hao</th><th class="num">Thời hạn KH (tháng)</th><th class="num">Nguyên giá (₫)</th><th class="num">GT còn lại (₫)</th></tr></thead><tbody id="increaseAssetRows"></tbody></table></div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+        <div class="kpi"><small>Nguyên giá cũ</small><b id="increaseOldCostTotal">500.000.000 đ</b></div>
+        <div class="kpi"><small>Nguyên giá mới</small><b id="increaseNewCostTotal">1.000.000.000 đ</b></div>
+        <div class="kpi"><small>Chênh lệch</small><b id="increaseCostDifference" style="color:#059669">+500.000.000 đ</b></div>
+      </div>
+    </div>
+
+    <div id="existingAssetPanel" class="hidden">
+      
+      <div class="compact-block table-wrap"><table><thead><tr><th>Tài sản nguồn</th><th>Tên vật tư</th><th class="num">Nguyên giá hiện tại (₫)</th><th class="num">GT hiện tại (₫)</th><th>Hình thức điều chỉnh</th><th class="num">Chi phí thực tế (₫)</th><th class="num">GT tăng/giảm (₫)</th><th class="num">GT nguyên giá mới (₫)</th><th></th></tr></thead><tbody id="adjustmentMaterialRows"></tbody></table></div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+        <div class="kpi"><small>Nguyên giá cũ</small><b id="adjustmentOldTotal">0 đ</b></div>
+        <div class="kpi"><small>Nguyên giá mới</small><b id="adjustmentNewTotal">0 đ</b></div>
+        <div class="kpi"><small>Chênh lệch</small><b id="adjustmentDifferenceTotal">0 đ</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="accounting" class="compact-block">
+    <div class="head"><div class="title"><i></i><h2>C. Tài khoản kế toán</h2></div></div>
+    <div class=" table-wrap"><table><thead><tr><th>Tài khoản Nợ</th><th>Tài khoản Có</th><th>Trạng thái ghi sổ</th></tr></thead><tbody id="accountingRows"></tbody></table></div>
+
+    <div class="head compact-block"><div class="title"><i></i><h2>D. File đính kèm</h2></div></div>
+    <div class="upload"><b>Kéo thả hoặc nhấn để chọn file</b><br><span class="mini">Biên bản, hóa đơn, báo giá, ảnh hiện trạng, phiếu sửa chữa, tài liệu nghiệm thu...</span></div>
+  </div>
+  </section>
+
+  <div class="footer">
+	<div>
+		<b id="footerTitle"></b>
+		<div class="mini"></div>
+	</div>
+	<div class="actions"><button type="button" class="danger" onclick="showToast('Đã hủy thao tác mô phỏng')">Hủy</button><button type="button" onclick="showToast('Đã lưu phiếu mô phỏng')">Lưu</button><button type="button" onclick="showToast('Đã lưu và in mô phỏng')">Lưu và in</button><button type="button" class="success" onclick="postDocument()">Ghi sổ</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const money=value=>new Intl.NumberFormat('vi-VN').format(Math.round(value||0))+' đ';
+const eventConfig={
+  INCREASE:{name:'Ghi tăng số lượng',code:'GT-2026-0020',badge:'GHI TĂNG SỐ LƯỢNG',help:'',detail:'Thông tin ghi tăng số lượng',accounting:true,expense:0,increase:500000000,decrease:0,after:500000000,description:'Ghi tăng số lượng tài sản từ hóa đơn mua và phiếu nhập kho.',assetImpact:'Tạo tài sản mới hoặc tăng số lượng quản lý, đồng thời ghi nhận nguyên giá.',historyImpact:'Thêm sự kiện “Ghi tăng số lượng” liên kết về số phiếu này.'},
+  ADJUSTMENT:{name:'Điều chỉnh nguyên giá',code:'DCNG-2027-0007',badge:'ĐIỀU CHỈNH NGUYÊN GIÁ',help:'Tăng hoặc giảm nguyên giá của tài sản đã tồn tại. Nguyên giá ban đầu không bị sửa; hệ thống chỉ cập nhật nguyên giá hiện tại.',detail:'Căn cứ và giá trị điều chỉnh',accounting:true,expense:25000000,increase:25000000,decrease:0,after:125000000,description:'Nâng cấp hệ thống bơm áp suất cao, đủ điều kiện vốn hóa.',assetImpact:'Cập nhật nguyên giá hiện tại và tính lại khấu hao từ ngày hiệu lực.',historyImpact:'Thêm sự kiện “Điều chỉnh nguyên giá” với giá trị trước, tăng/giảm và giá trị sau.'},
+  REPAIR_MAINTENANCE:{name:'Sửa chữa / bảo dưỡng',code:'SCBD-2027-0018',badge:'SỬA CHỮA / BẢO DƯỠNG',help:'Một nghiệp vụ chung để theo dõi sửa chữa đột xuất hoặc bảo dưỡng định kỳ. Trường Hình thức xác định loại công việc cụ thể.',detail:'Phạm vi và kết quả sửa chữa / bảo dưỡng',accounting:true,expense:8000000,increase:0,decrease:0,after:100000000,description:'Sửa chữa hoặc bảo dưỡng tài sản theo kế hoạch.',assetImpact:'Cập nhật trạng thái, ngày hoàn thành, chi phí và lịch bảo dưỡng tiếp theo.',historyImpact:'Thêm sự kiện “Sửa chữa / bảo dưỡng”; nếu vốn hóa sẽ liên kết thêm phiếu điều chỉnh nguyên giá.'}
+};
+let currentType='INCREASE';
+const numberValue=value=>Number(String(value??'').replace(/[^0-9-]/g,''))||0;
+const assetCatalog={
+  'TSCD-0019-03':{code:'TSCD-0019-03',name:'Máy pha cà phê La Marzocco',type:'TSCĐ',serial:'LM-0003',material:'MAY-PHA-LM',branch:'Hà Nội',department:'Pha chế',manager:'Nguyễn Minh',quantity:1,originalCost:100000000,currentCost:100000000,depreciated:20000000,remaining:80000000,remainingMonths:48,status:'Đang sử dụng'},
+  'TSCD-0019-02':{code:'TSCD-0019-02',name:'Máy pha cà phê La Marzocco',type:'TSCĐ',serial:'LM-0002',material:'MAY-PHA-LM',branch:'Hà Nội',department:'Pha chế',manager:'Lê An',quantity:1,originalCost:90000000,currentCost:100000000,depreciated:18000000,remaining:82000000,remainingMonths:49,status:'Đang sử dụng'},
+  'CCDC-0021':{code:'CCDC-0021',name:'Bộ bàn ghế nhân viên',type:'CCDC',serial:'Không áp dụng',material:'BG-NV-01',branch:'Hà Nội',department:'Bán hàng',manager:'Trần Minh B',quantity:50,originalCost:50000000,currentCost:50000000,depreciated:12500000,remaining:37500000,remainingMonths:18,status:'Đang sử dụng'}
+};
+const materialCatalog={
+  'MAY-PHA-LM':'Máy pha cà phê La Marzocco',
+  'BOM-AP-01':'Bộ bơm áp suất cao',
+  'BO-DIEU-KHIEN':'Bộ điều khiển điện tử',
+  'BG-NV-01':'Bộ bàn ghế nhân viên'
+};
+let adjustmentRowSequence=0;
+
+function renderIncreaseRows(){
+  const isFa=document.querySelector('#increaseAssetType button.active').dataset.value==='FA';
+  const quantity=Math.max(1,numberValue(document.getElementById('increaseQty').value));
+  const total=Math.max(0,numberValue(document.getElementById('operationOriginalCost').value));
+  const baseCode=document.getElementById('increaseBaseCode').value.trim()||(isFa?'TSCD-NEW':'CCDC-NEW');
+  const rowCount=isFa?quantity:1;
+  const baseAmount=Math.floor(total/rowCount);
+  let allocated=0;
+  document.getElementById('increaseAssetRows').innerHTML=Array.from({length:rowCount},(_,index)=>{
+    const amount=index===rowCount-1?total-allocated:baseAmount;
+    allocated+=amount;
+    const code=isFa?`${baseCode}-${String(index+1).padStart(2,'0')}`:baseCode;
+    const rowQuantity=isFa?1:quantity;
+    return `<tr><td><input value="${code}"></td><td><input ${isFa?'':'readonly'} placeholder="${isFa?'Serial NSX (nếu có)':'Không áp dụng cho CCDC'}" value="${isFa&&index===0?'VC-2026-0001':''}"></td><td class="num"><input type="number" value="${rowQuantity}" ${isFa?'readonly':'min="1"'}></td><td><select class="increase-row-status"><option value="ACTIVE" selected>Đang sử dụng</option><option value="NOT_IN_USE">Chưa sử dụng</option><option value="SUSPENDED">Tạm ngừng</option><option value="MAINTENANCE">Bảo trì</option><option value="DISPOSED">Thanh lý</option></select></td><td><select><option>Hà Nội</option><option>Hải Phòng</option></select></td><td><select><option>Pha chế</option><option>Bán hàng</option><option>Quản lý</option></select></td><td><select><option>Nguyễn Minh</option><option>Lê An</option><option>Trần Minh B</option></select></td><td><input type="date" value="2026-08-19"></td><td><input class="increase-row-depreciation-date" type="date" value="2026-09-01"></td><td class="num"><input class="increase-row-depreciation-months" type="number" min="1" value="${isFa?60:24}"></td><td class="num"><input class="increase-row-cost" value="${amount}" readonly></td><td class="num"><input class="increase-row-remaining" value="${amount}" readonly></td></tr>`;
+  }).join('');
+  document.getElementById('increaseCreateCount').textContent=isFa?`Sẽ ghi tăng ${quantity} tài sản`:`Sẽ ghi tăng 1 hồ sơ CCDC — ${quantity} đơn vị`;
+  document.querySelectorAll('#increaseAssetRows tr').forEach(updateIncreaseRowRemaining);
+  updateIncreaseReconcile();
+}
+
+function completedDepreciationMonths(startDate,today=new Date()){
+  if(!startDate||Number.isNaN(startDate.getTime())||startDate>today)return 0;
+  let months=(today.getFullYear()-startDate.getFullYear())*12+(today.getMonth()-startDate.getMonth());
+  if(today.getDate()<startDate.getDate())months-=1;
+  return Math.max(0,months);
+}
+
+function updateIncreaseRowRemaining(row){
+  const originalCost=Math.max(0,numberValue(row.querySelector('.increase-row-cost').value));
+  const depreciationMonths=Math.max(1,numberValue(row.querySelector('.increase-row-depreciation-months').value));
+  const startValue=row.querySelector('.increase-row-depreciation-date').value;
+  const elapsedMonths=completedDepreciationMonths(startValue?new Date(`${startValue}T00:00:00`):null);
+  const remainingMonths=Math.max(0,depreciationMonths-Math.min(elapsedMonths,depreciationMonths));
+  const remainingAmount=Math.max(0,originalCost*remainingMonths/depreciationMonths);
+  row.querySelector('.increase-row-remaining').value=Math.round(remainingAmount);
+}
+
+function updateIncreaseReconcile(){
+  const total=Math.max(0,numberValue(document.getElementById('operationOriginalCost').value));
+  const allocated=[...document.querySelectorAll('.increase-row-cost')].reduce((sum,input)=>sum+numberValue(input.value),0);
+  const allocationDifference=total-allocated;
+  const parentOption=document.getElementById('increaseParentAsset').selectedOptions[0];
+  const oldCost=numberValue(parentOption?.dataset.currentCost||0);
+  const newCost=oldCost+total;
+  document.getElementById('increaseOldCostTotal').textContent=money(oldCost);
+  document.getElementById('increaseNewCostTotal').textContent=money(newCost);
+  document.getElementById('increaseCostDifference').textContent=`+${money(total)}`;
+  updateOperationCostSummary(total);
+}
+
+function updateOperationCostSummary(total=numberValue(document.getElementById('operationOriginalCost').value)){
+  const months=Math.max(0,numberValue(document.getElementById('operationDepreciationMonths').value));
+  const depreciated=numberValue(document.getElementById('operationDepreciatedCost').value);
+  document.getElementById('operationOriginalCost').value=total;
+  document.getElementById('operationCurrentCost').value=money(total);
+  document.getElementById('operationMonthlyDepreciation').value=money(months?total/months:0);
+  document.getElementById('operationRemainingCost').value=money(Math.max(0,total-depreciated));
+}
+
+function assetOptions(selectedCode){return Object.values(assetCatalog).map(asset=>`<option value="${asset.code}" ${asset.code===selectedCode?'selected':''}>${asset.code} — ${asset.name}</option>`).join('')}
+function addAdjustmentMaterialRow(assetCode='TSCD-0019-03',materialCode='BOM-AP-01'){
+  const rowId=++adjustmentRowSequence;
+  const asset=assetCatalog[assetCode];
+  const tbody=document.getElementById('adjustmentMaterialRows');
+  tbody.insertAdjacentHTML('beforeend',`<tr data-row-id="${rowId}">
+    <td><select class="row-asset-source">${assetOptions(assetCode)}</select></td>
+    <td><input class="row-material-name" value="${materialCatalog[materialCode]}" readonly></td>
+    <td class="num"><input class="row-original-cost" value="${asset.originalCost}" readonly></td>
+    <td class="num"><input class="row-current-cost" value="${asset.currentCost}" readonly></td>
+    <td><select class="row-direction"><option value="INCREASE">Tăng nguyên giá</option><option value="DECREASE">Giảm nguyên giá</option></select></td>
+    <td class="num"><input class="row-actual-cost" value="30000000" inputmode="numeric"></td>
+    <td class="num"><input class="row-adjustment-amount" value="25000000" inputmode="numeric"></td>
+    <td class="num"><input class="row-new-cost" value="${asset.currentCost+25000000}" readonly></td>
+    <td><button type="button" class="danger row-delete" title="Xóa vật tư">Xóa</button></td>
+  </tr>`);
+  refreshAccountingFromMaterials();
+}
+function updateAdjustmentMaterialRow(row){
+  const asset=assetCatalog[row.querySelector('.row-asset-source').value];
+  row.querySelector('.row-original-cost').value=asset.originalCost;
+  row.querySelector('.row-current-cost').value=asset.currentCost;
+  updateAdjustmentNewCost(row);
+  refreshAccountingFromMaterials();
+}
+
+function updateAdjustmentNewCost(row){
+  const currentCost=numberValue(row.querySelector('.row-current-cost').value);
+  const amount=Math.max(0,numberValue(row.querySelector('.row-adjustment-amount').value));
+  const sign=row.querySelector('.row-direction').value==='INCREASE'?1:-1;
+  row.querySelector('.row-new-cost').value=Math.max(0,currentCost+sign*amount);
+}
+function renderAdjustmentMaterials(){
+  const tbody=document.getElementById('adjustmentMaterialRows');
+  if(!tbody.children.length)addAdjustmentMaterialRow();
+  refreshAccountingFromMaterials();
+}
+
+function accountingRows(type){
+  const increaseAmount=money(numberValue(document.getElementById('operationOriginalCost').value)).replace(' đ','');
+  const firstMaterialRow=document.querySelector('#adjustmentMaterialRows tr');
+  const adjustmentAmount=money(firstMaterialRow?numberValue(firstMaterialRow.querySelector('.row-adjustment-amount').value):0).replace(' đ','');
+  const adjustmentDirection=firstMaterialRow?firstMaterialRow.querySelector('.row-direction').value:'INCREASE';
+  const adjustmentRow=adjustmentDirection==='INCREASE'
+    ? ['1','211 — TSCĐ hữu hình','241/331 — Nguồn hình thành',adjustmentAmount,'Vốn hóa chi phí nâng cấp']
+    : ['1','214/811 — Hao mòn hoặc chi phí khác','211 — TSCĐ hữu hình',adjustmentAmount,'Ghi giảm nguyên giá tài sản'];
+  const rows={INCREASE:[['1','211 — TSCĐ hữu hình','331/241 — Nguồn hình thành',increaseAmount,'Ghi tăng nguyên giá tài sản']],ADJUSTMENT:[adjustmentRow],REPAIR_MAINTENANCE:[adjustmentRow]}[type]||[];
+  const accounts=['211 — TSCĐ hữu hình','214 — Hao mòn TSCĐ','241 — Xây dựng cơ bản dở dang','331 — Phải trả người bán','642 — Chi phí QLDN','811 — Chi phí khác','111 — Tiền mặt','112 — Tiền gửi ngân hàng'];
+  const accountSelect=value=>`<select>${accounts.map(account=>`<option ${value.includes(account.slice(0,3))?'selected':''}>${account}</option>`).join('')}</select>`;
+  return rows.map(r=>`<tr><td>${accountSelect(r[1])}</td><td>${accountSelect(r[2])}</td><td><select class="posting-status"><option value="NOT_POSTED" selected>Chưa ghi sổ</option><option value="POSTED">Đã ghi sổ</option></select></td></tr>`).join('');
+}
+
+function refreshAccountingFromMaterials(){
+  document.querySelectorAll('#adjustmentMaterialRows tr').forEach(updateAdjustmentNewCost);
+  const body=document.getElementById('accountingRows');
+  if(body)body.innerHTML=accountingRows(currentType);
+  updateAdjustmentSummary();
+}
+
+function updateAdjustmentSummary(){
+  const rows=[...document.querySelectorAll('#adjustmentMaterialRows tr')];
+  const sourceAssets=new Map();
+  let difference=0;
+  rows.forEach(row=>{
+    const assetCode=row.querySelector('.row-asset-source').value;
+    const asset=assetCatalog[assetCode];
+    if(asset&&!sourceAssets.has(assetCode))sourceAssets.set(assetCode,asset.currentCost);
+    const amount=Math.max(0,numberValue(row.querySelector('.row-adjustment-amount').value));
+    const sign=row.querySelector('.row-direction').value==='INCREASE'?1:-1;
+    difference+=sign*amount;
+  });
+  const oldTotal=[...sourceAssets.values()].reduce((sum,value)=>sum+value,0);
+  const newTotal=Math.max(0,oldTotal+difference);
+  document.getElementById('adjustmentOldTotal').textContent=money(oldTotal);
+  document.getElementById('adjustmentNewTotal').textContent=money(newTotal);
+  const differenceElement=document.getElementById('adjustmentDifferenceTotal');
+  differenceElement.textContent=`${difference>0?'+':''}${money(difference)}`;
+  differenceElement.style.color=difference>0?'#059669':difference<0?'#dc2626':'#172033';
+}
+
+function applyEvent(type){
+  currentType=type;const c=eventConfig[type];
+  document.querySelectorAll('.event-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===type));
+  document.getElementById('pageTitle').textContent=`Phiếu nghiệp vụ tài sản — ${c.name}`;
+  document.getElementById('eventHelp').textContent=c.help;
+  document.getElementById('documentCode').value=c.code;
+  document.getElementById('description').value=c.description;
+  const isIncrease=type==='INCREASE';
+  document.getElementById('increaseAssetTypeHeader').classList.toggle('hidden',!isIncrease);
+  document.getElementById('increaseAssetPanel').classList.toggle('hidden',!isIncrease);
+  document.getElementById('existingAssetPanel').classList.toggle('hidden',isIncrease);
+  document.getElementById('assetSectionTitle').textContent=isIncrease?'B. Tài sản sẽ hình thành':'B. Điều chỉnh nguyên giá';
+  document.getElementById('assetSectionAction').textContent=isIncrease?'Tạo lại danh sách':'+ Thêm vật tư';
+  if(isIncrease)renderIncreaseRows();
+  else renderAdjustmentMaterials();
+  document.getElementById('accountingRows').innerHTML=accountingRows(type);
+  document.getElementById('footerTitle').textContent=``;
+  document.getElementById('assetRule').innerHTML=isIncrease
+    ? '<b>Ghi tăng:</b> dữ liệu dưới đây sẽ tạo hồ sơ mới sau khi phiếu được ghi sổ. TSCĐ tự tách thành từng mã có số lượng 1; CCDC giữ một hồ sơ có số lượng quản lý.'
+    : '<b>Điều chỉnh:</b> chọn tài sản nguồn và từng vật tư làm phát sinh chi phí; mỗi dòng xác định tăng/giảm nguyên giá và giá trị thực tế riêng.';
+}
+
+document.querySelectorAll('.event-btn').forEach(b=>b.addEventListener('click',()=>applyEvent(b.dataset.type)));
+document.getElementById('accountingRows').addEventListener('change',event=>{
+  if(!event.target.classList.contains('posting-status'))return;
+  const isPosted=event.target.value==='POSTED';
+  const badge=document.getElementById('statusBadge');
+  badge.textContent=isPosted?'ĐÃ GHI SỔ':'CHƯA GHI SỔ';
+  badge.className=isPosted?'badge bg':'badge bo';
+});
+document.getElementById('increaseAssetType').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-value]');
+  if(!button)return;
+  document.querySelectorAll('#increaseAssetType button').forEach(item=>item.classList.toggle('active',item===button));
+  const isFa=button.dataset.value==='FA';
+  document.getElementById('increaseBaseCode').value=isFa?'TSCD-0025':'CCDC-0025';
+  renderIncreaseRows();
+});
+document.getElementById('increaseParentAsset').addEventListener('change',event=>{
+  const isFa=event.target.value.startsWith('TSCD');
+  document.querySelectorAll('#increaseAssetType button').forEach(button=>button.classList.toggle('active',button.dataset.value===(isFa?'FA':'TOOL')));
+  document.getElementById('increaseBaseCode').value=isFa?'TSCD-0025':'CCDC-0025';
+  renderIncreaseRows();
+});
+['increaseQty','increaseBaseCode','operationOriginalCost'].forEach(id=>document.getElementById(id).addEventListener('input',renderIncreaseRows));
+document.getElementById('operationDepreciationMonths').addEventListener('input',()=>updateOperationCostSummary());
+document.getElementById('increaseAssetRows').addEventListener('input',event=>{
+  const row=event.target.closest('tr');
+  if(!row)return;
+  if(event.target.classList.contains('increase-row-cost'))updateIncreaseReconcile();
+  if(event.target.classList.contains('increase-row-cost')||event.target.classList.contains('increase-row-depreciation-months'))updateIncreaseRowRemaining(row);
+});
+document.getElementById('increaseAssetRows').addEventListener('change',event=>{
+  const row=event.target.closest('tr');
+  if(row&&event.target.classList.contains('increase-row-depreciation-date'))updateIncreaseRowRemaining(row);
+});
+document.getElementById('assetSectionAction').addEventListener('click',()=>currentType==='INCREASE'?renderIncreaseRows():addAdjustmentMaterialRow());
+document.getElementById('adjustmentMaterialRows').addEventListener('change',event=>{
+  const row=event.target.closest('tr');
+  if(row&&event.target.classList.contains('row-asset-source'))updateAdjustmentMaterialRow(row);
+  if(event.target.classList.contains('row-direction'))refreshAccountingFromMaterials();
+});
+document.getElementById('adjustmentMaterialRows').addEventListener('input',event=>{
+  if(event.target.classList.contains('row-adjustment-amount'))refreshAccountingFromMaterials();
+});
+document.getElementById('adjustmentMaterialRows').addEventListener('click',event=>{
+  const button=event.target.closest('.row-delete');
+  if(!button)return;
+  button.closest('tr').remove();
+  refreshAccountingFromMaterials();
+});
+function postDocument(){
+  document.querySelectorAll('.posting-status').forEach(select=>select.value='POSTED');
+  const badge=document.getElementById('statusBadge');badge.textContent='ĐÃ GHI SỔ';badge.className='badge bg';
+  const message=currentType==='INCREASE'
+    ? `Đã ghi sổ mô phỏng: ${document.getElementById('increaseCreateCount').textContent.toLowerCase()} và sinh lịch sử ghi tăng`
+    : currentType==='ADJUSTMENT'
+      ? `Đã ghi sổ mô phỏng: cập nhật nguyên giá các tài sản/vật tư đã chọn và sinh lịch sử điều chỉnh`
+      : 'Đã ghi sổ mô phỏng: hồ sơ và lịch sử tài sản được cập nhật';
+  showToast(message);
+}
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+applyEvent('INCREASE');
+</script>
+</body>
+</html>
